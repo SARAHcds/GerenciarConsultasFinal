@@ -1,0 +1,631 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: GerenciarConsultas
+meta:
+  id: wrk_a8e0ed8cf7214b458de85c6bfce0e361
+  created: 1780422479827
+  modified: 1780422479827
+  description: ""
+collection:
+  - url: http://localhost:8080/cliente
+    name: CadastrarCliente
+    meta:
+      id: req_41b4945d49a346a19a34b534d78c9351
+      created: 1778955254438
+      modified: 1780441917500
+      isPrivate: false
+      description: ""
+      sortKey: -1778955254438
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "nome": "Teste CPF",
+          "cpf": "11111111111",
+          "email": "teste@gmail.com",
+          "telefone": "11999999999",
+          "nascimento": "2000-01-01"
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/12.5.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/cliente
+    name: ListarClientes
+    meta:
+      id: req_2682688b049f45e08e459f6c3cf51b75
+      created: 1778955745989
+      modified: 1780442001486
+      isPrivate: false
+      description: ""
+      sortKey: -1778955254388
+    method: GET
+    body:
+      mimeType: application/json
+      text: |-
+        {
+        	
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/12.5.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/cliente/1
+    name: BuscarClienteId
+    meta:
+      id: req_fa7ef21016304d7aa7ff2c9a62ee61fa
+      created: 1778956713645
+      modified: 1780441991259
+      isPrivate: false
+      description: ""
+      sortKey: -1778955254413
+    method: GET
+    body:
+      mimeType: application/json
+      text: |-
+        {
+        	
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/12.5.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/cliente/1
+    name: AtualizarCliente
+    meta:
+      id: req_aded19fcb77e49b3981c02b2ad4a7a56
+      created: 1778958169973
+      modified: 1779405322609
+      isPrivate: false
+      description: ""
+      sortKey: -1778958169973
+    method: PUT
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "nome": "Sarah",
+          "cpf": "00000000000",
+          "email": "sarah@gmail.com",
+          "telefone": "11999999999",
+          "nascimento": "2000-01-01"
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/12.5.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/medico
+    name: CadastrarMedico
+    meta:
+      id: req_042cd1e8424b45eba121274c26c262d1
+      created: 1779374601657
+      modified: 1780440660575
+      isPrivate: false
+      description: ""
+      sortKey: -1778955254419.25
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "nome": "Dra Ana",
+          "cpf": "22222222222",
+        	"senha": "1234",
+          "telefone": "11988887777",
+          "especialidade": "Cardiologia",
+          "status": "ATIVO"
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/12.5.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/consulta/cliente/1
+    name: ListarConsultasPorCliente
+    meta:
+      id: req_9321ff12734c45fba814cb733d07b9a7
+      created: 1779375431439
+      modified: 1780442037486
+      isPrivate: false
+      description: ""
+      sortKey: -1778955254338
+    method: GET
+    body:
+      mimeType: application/json
+      text: |-
+        {
+            
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/12.5.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/consulta/1
+    name: BuscarConsultaProtocolo
+    meta:
+      id: req_6fc750ede9cf46bd8a0f8ce7b819e7a2
+      created: 1779375615516
+      modified: 1780442027185
+      isPrivate: false
+      description: ""
+      sortKey: -1778955254400.5
+    method: GET
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/12.5.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/consulta/1
+    name: AtualizarConsultaProtocolo
+    meta:
+      id: req_a49f3cf579584fe1abc4c563145e14f3
+      created: 1779376795563
+      modified: 1779405800792
+      isPrivate: false
+      description: ""
+      sortKey: -1778956712205.5
+    method: PUT
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "dataConsulta": "2025-06-15",
+          "horaConsulta": "16:30:00",
+          "cliente": {
+            "id": 1
+          },
+          "medico": {
+            "id": 1
+          }
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/12.5.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/consulta/cancelar/1
+    name: AtualizarCancelarConsulta
+    meta:
+      id: req_d64947ac8b114d35bba05a7f1c5f1bc6
+      created: 1779379237125
+      modified: 1779405836534
+      isPrivate: false
+      description: ""
+      sortKey: -1778955983321.75
+    method: PUT
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "status": "CANCELADA"
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/12.5.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/medico
+    name: ListarMedicos
+    meta:
+      id: req_73bf5359eef84951b6d908e7f7479f97
+      created: 1779379535452
+      modified: 1780442004790
+      isPrivate: false
+      description: ""
+      sortKey: -1778955254363
+    method: GET
+    body:
+      mimeType: application/json
+      text: |-
+        
+        {
+        	
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/12.5.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/medico/1
+    name: BuscarMedicoId
+    meta:
+      id: req_af714e23bd6d46fbbfe97338d71030a6
+      created: 1779379615314
+      modified: 1780441993422
+      isPrivate: false
+      description: ""
+      sortKey: -1778955254406.75
+    method: GET
+    body:
+      mimeType: application/json
+      text: |-
+        {
+
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/12.5.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/medico/1
+    name: AtualizarMedico
+    meta:
+      id: req_9f1f3c7288af4931b5f21751ef5d9223
+      created: 1779380341798
+      modified: 1779405711219
+      isPrivate: false
+      description: ""
+      sortKey: -1778957441089.25
+    method: PUT
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "nome": "Dr João Atualizado",
+          "cpf": "11111111111",
+          "telefone": "11966666666",
+          "nomeEspecialidade": "Ortopedia",
+          "status": "ATIVO"
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/12.5.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/medico/especialidade/Cardiologia
+    name: ListarMedicoEspecialidade
+    meta:
+      id: req_2c6fabea0bcd41338bf69981cc51c540
+      created: 1779418514960
+      modified: 1780437287224
+      isPrivate: false
+      description: ""
+      sortKey: -1778955254350.5
+    method: GET
+    body:
+      mimeType: application/json
+      text: |-
+        
+        {
+        	
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/12.5.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/cliente/login
+    name: LoginCliente
+    meta:
+      id: req_e25e5677addc427d889a85becf526e73
+      created: 1780437052565
+      modified: 1780437103780
+      isPrivate: false
+      description: ""
+      sortKey: -1778955254431.75
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+        	"cpf": "11111111111",
+          "nascimento": "2000-01-01"
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/12.5.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/medico/login
+    name: LoginMedico
+    meta:
+      id: req_21dce570e10743138b5be5e62016cfd8
+      created: 1780437468387
+      modified: 1780440738226
+      isPrivate: false
+      description: ""
+      sortKey: -1778955254416.125
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "cpf": "22222222222",
+        	"senha": "1234"
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/12.5.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/consulta
+    name: CadastrarConsulta
+    meta:
+      id: req_d866cdf2371f4f02a9daa28c6ca0dba9
+      created: 1780441250904
+      modified: 1780441755070
+      isPrivate: false
+      description: ""
+      sortKey: -1778955618879.875
+    method: POST
+    headers:
+      - name: User-Agent
+        value: insomnia/12.6.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/consulta/medico/1
+    name: BuscarConsultasPorMedico
+    meta:
+      id: req_ba3f7ec579e24e23a674f39bb81d1f60
+      created: 1780441666161
+      modified: 1780442057839
+      isPrivate: false
+      description: ""
+      sortKey: -1778955254394.25
+    method: GET
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/12.5.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/consulta
+    name: ListarConsulta
+    meta:
+      id: req_850aa2c091e142fca1930e70bfbe0543
+      created: 1780442014925
+      modified: 1780442021388
+      isPrivate: false
+      description: ""
+      sortKey: -1778955254375.5
+    method: GET
+    body:
+      mimeType: application/json
+      text: |-
+        {
+        	
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/12.5.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/consulta/medico/1
+    name: BuscarConsultasPorMedico
+    meta:
+      id: req_8e71c18197024f0ca943fc55d2aa132f
+      created: 1780442072808
+      modified: 1780442099176
+      isPrivate: false
+      description: ""
+      sortKey: -1778955254391.125
+    method: GET
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/12.5.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_1ceb2d9a6bc94feaa048ed733047471b
+    created: 1778955254323
+    modified: 1778955254323
+environments:
+  name: Base Environment
+  meta:
+    id: env_750c88ea6bc34651bb00cba8e03a3112
+    created: 1778955254319
+    modified: 1778955254319
+    isPrivate: false

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head><meta charset="UTF-8"><link rel="stylesheet" href="/static/style-login.css"><title>Login Paciente</title></head>
+<body>
+<div class="container">
+    <h2>Login Paciente</h2>
+    <form id="formLoginPaciente">
+        <div class="input-group"><label>CPF</label><input type="text" name="cpf" oninput="formatarCPF(this)" maxlength="14" required></div>
+        <div class="input-group"><label>Data de Nascimento</label><input type="date" name="data_nascimento" required></div>
+        <button type="submit" class="btn btn-primary">Entrar</button>
+    </form>
+    <div class="cadastro-info">
+        <p>Não tem cadastro?</p>
+        <a href="cadastro-cliente.html" class="btn-secundario">Cadastre-se</a>
+    </div>
+</div>
+
+<script>
+    document.getElementById("formLoginPaciente").addEventListener("submit", async function(e){
+
+        e.preventDefault();
+
+        const dados = {
+            cpf: document.querySelector("input[name='cpf']").value,
+            nascimento: document.querySelector("input[name='data_nascimento']").value
+        };
+
+        try{
+
+            const resposta = await fetch("/cliente/login",{
+                method:"POST",
+                headers:{
+                    "Content-Type":"application/json"
+                },
+                body: JSON.stringify(dados)
+            });
+
+            if(resposta.ok){
+
+                alert("Login realizado com sucesso!");
+
+                window.location.href="/agendamento-consulta";
+
+            }else{
+
+                alert("CPF ou data incorretos!");
+
+            }
+
+        }catch(error){
+
+            console.error(error);
+            alert("Erro ao conectar com o servidor.");
+
+        }
+
+    });
+</script>
+<script src="script.js"></script>
+</body>
+</html>

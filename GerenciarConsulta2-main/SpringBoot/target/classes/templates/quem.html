@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/stylequem.css">
+    <title>Quem está logando</title>
+</head>
+<body>
+<header>
+    <h1>Sistema de Consultas</h1>
+</header>
+<main>
+    <section>
+        <h2>Quem é você?</h2>
+        <nav>
+            <a href="loginMedico.html" class="btn" onclick="irPara('medico')">Sou Médico</a>
+            <a href="loginPacinete.html" class="btn" onclick="irPara('paciente')">Sou Paciente</a>
+        </nav>
+    </section>
+    <script>
+        function irPara(tipo) {
+            localStorage.setItem("tipoUsuario", tipo);
+
+            if (tipo === "medico") {
+                window.location.href = "login_medico.html";
+            } else {
+                window.location.href = "login_paciente.html";
+            }
+        }
+    </script>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

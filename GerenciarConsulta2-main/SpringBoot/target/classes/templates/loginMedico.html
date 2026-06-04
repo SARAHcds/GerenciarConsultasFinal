@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head><meta charset="UTF-8">
+    <link rel="stylesheet" href="/static/style-medico.css">
+    <title>Login Médico</title>
+</head>
+<body>
+<div class="login-card">
+    <h2>Login Médico</h2>
+    <form id="formLoginMedico">
+        <div class="input-group"><label>CPF</label><input type="text" name="cpf" oninput="formatarCPF(this)" maxlength="14" required></div>
+        <div class="input-group"><label>Senha</label><input type="password" name="senha" required></div>
+        <button type="submit" class="btn btn-primary">Entrar</button>
+    </form>
+    <div class="footer-links">
+        <a href="quem.html">Voltar</a>
+    </div>
+
+</div>
+<script>
+    document.getElementById("formLoginMedico").addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        const cpf = document.querySelector("input[name='cpf']").value;
+        const senha = document.querySelector("input[name='senha']").value;
+
+
+        if (cpf === "123" && senha === "123") {
+            alert("Login médico OK!");
+
+            localStorage.setItem("usuarioLogado", "true");
+            localStorage.setItem("tipoUsuario", "medico");
+
+            window.location.href = "dashboard_medico.html";
+        } else {
+            alert("Login inválido!");
+        }
+    });
+</script>
+<script src="script.js"></script>
+</body>
+</html>
