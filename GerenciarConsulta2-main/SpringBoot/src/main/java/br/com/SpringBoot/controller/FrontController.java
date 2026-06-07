@@ -15,16 +15,18 @@ public class FrontController {
     @Autowired
     private ClienteService clienteService;
 
+    @GetMapping("/quem") public String abrirQuem() {return "quem";}
+
     // Rota da tela de Login
     @GetMapping("/login-cliente")
-    public String abrirPaginaLogin() {
-        return "login";
+    public String loginCLiente() {
+        return "loginCliente";
     }
 
     // Rota da tela de Cadastro
     @GetMapping("/cadastro-cliente")
-    public String abrirPaginaCadastro() {
-        return "cadastro-cliente";
+    public String cadastroCliente() {
+        return "cadastroCliente";
     }
 
     // Processamento do Cadastro
@@ -47,30 +49,23 @@ public class FrontController {
     }
 
     // Rota da tela principal (Painel de Cards)
-    @GetMapping("/agendamento-consulta")
+    @GetMapping("/agendamentoConsulta")
     public String abrirPaginaAgendamento() {
-        return "agendamento-consulta";
+        return "agendamentoConsulta";
     }
-
-    // Rota da tela de criar consulta presencial
-    @GetMapping("/criar-consulta")
-    public String abrirFormularioAgendamento() {
-        return "criar-consulta";
-    }
-
-    // Rota da nova tela de Teleconsulta
-    @GetMapping("/agendar-teleconsulta")
-    public String abrirPaginaTeleconsulta() {
-        return "agendar-teleconsulta";
-    }
+    // Rota da tela login medico
+    @GetMapping("/login-medico")
+    public String loginMedico() {
+        return "loginMedico";}
 
     // Rota da tela de histórico (Meus Agendamentos)
     @GetMapping("/meus-agendamentos")
     public String abrirMeusAgendamentos() {
         return "meus-agendamentos";
     }
-}
+
     @GetMapping("/dashboard-medico")
     public String dashboardMedico() {
         return "dashboard_medico";
     }
+}

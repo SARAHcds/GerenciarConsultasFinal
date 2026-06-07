@@ -23,6 +23,7 @@ public class MedicoService {
 
     // LOGIN MEDICO
     public Medico loginMedico(String cpf, String senha) {return medicoRepository.findByCpfAndSenha(cpf, senha);}
+
     // LISTAR
     public List<Medico> listar(){
         return medicoRepository.findAll();

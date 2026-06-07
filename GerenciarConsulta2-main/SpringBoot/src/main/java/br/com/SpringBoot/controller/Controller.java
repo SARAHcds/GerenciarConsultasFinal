@@ -56,6 +56,8 @@ import java.util.List;
         return clienteService.listar();
     }
 
+
+
     // ATUALIZAR CLIENTE
     @PutMapping("/cliente/{id}")
     public Cliente atualizarCliente(@PathVariable Integer id,
@@ -84,6 +86,7 @@ import java.util.List;
 
         //LOGIN MEDICO
         @PostMapping("/medico/login")
+        @ResponseBody
         public Medico loginMedico(@RequestBody Medico medico) {
             return medicoService.loginMedico(medico.getCpf(), medico.getSenha());
         }
@@ -104,6 +107,12 @@ import java.util.List;
         @GetMapping("/medico/especialidade/{especialidade}")
         public List<Medico> buscarPorEspecialidade(@PathVariable String especialidade) {
             return medicoService.buscarPorEspecialidade(especialidade);
+        }
+
+        // BUSCAR CONSULTAS POR MEDICOS
+        @GetMapping("/consulta/medico/{id}")
+        public List<Consulta> buscarConsultasPorMedico(@PathVariable Integer id) {
+            return consultaService.listarPorMedicoId(id);
         }
 
         //LISTAR ESPECIALIDADE
@@ -136,7 +145,7 @@ import java.util.List;
             // LISTAR CONSULTAS
             @GetMapping("/consulta")
             public List<Consulta> listarConsultas() {
-                return consultaService.listar();
+                return consultaService.listarConsultas();
             }
 
             // BUSCAR CONSULTA POR PROTOCOLO

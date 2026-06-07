@@ -54,10 +54,14 @@ public class ConsultaService {
         }
         return null;}
 
-    // LISTAR CONSULTAS
-    public List<Consulta> listar() {
+    //LISTAR CONSULTAS
+    public List<Consulta> listarConsultas() {
         return consultaRepository.findAll();
     }
+
+    // LISTAR CONSULTAS POR MEDICO
+    public List<Consulta> listarPorMedicoId(Integer idMedico) {return consultaRepository.findByMedicoId(idMedico);}
+
 
     // ALTERAR / REAGENDAR CONSULTA
     public Consulta alterarConsulta(Long protocolo, Consulta consultaAlterada) {

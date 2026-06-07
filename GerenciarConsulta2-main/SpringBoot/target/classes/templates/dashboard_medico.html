@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html    lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Médico</title>
+    <link rel="stylesheet" href="/style-dashboard-medico.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Dashboard Médico</h1>
+
+    <section class="card">
+        <h2>Consultas do Médico</h2>
+
+
+        <button onclick="buscarConsultas()">Atualizar consultas</button>
+
+
+        <div id="listaConsultas"></div>
+    </section>
+
+    <button class="sair" onclick="sair()">Sair</button>
+</div>
+
+<script>
+    async function buscarConsultas() {
+    const medico = JSON.parse(localStorage.getItem("medicoLogado"));
+
+    const resposta = await fetch(`/consulta/medico/${medico.id}`);
+
+    const lista = document.getElementById("listaConsultas");
+    lista.innerHTML = "";
+
+    if (!resposta.ok) {
+        lista.innerHTML = "<p>Erro ao buscar consultas.</p>";
+        return;
+    }
+
+    const consultas = await resposta.json();
+
+    if (consultas.length === 0) {
+        lista.innerHTML = "<p>Nenhuma consulta encontrada para este médico.</p>";
+        return;
+    }
+
+    consultas.forEach(c => {
+        lista.innerHTML += `
+            <div class="consulta">
+                <p><strong>Protocolo:</strong> ${c.protocolo}</p>
+                <p><strong>Paciente:</strong> ${c.cliente.nome}</p>
+                <p><strong>Data:</strong> ${c.dataConsulta}</p>
+                <p><strong>Hora:</strong> ${c.horaConsulta}</p>
+                <p><strong>Status:</strong> ${c.status}</p>
+            </div>
+        `;
+    });
+    }    function sair() {
+            localStorage.removeItem("medicoLogado");
+            window.location.href = "/login-medico";
+        }
+    buscarConsultas();
+</script>
+</body>
+</html>

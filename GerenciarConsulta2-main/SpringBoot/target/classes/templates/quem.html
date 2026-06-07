@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/static/stylequem.css">
+    <link rel="stylesheet" href="/stylequem.css">
     <title>Quem está logando</title>
 </head>
 <body>
@@ -14,8 +14,8 @@
     <section>
         <h2>Quem é você?</h2>
         <nav>
-            <a href="loginMedico.html" class="btn" onclick="irPara('medico')">Sou Médico</a>
-            <a href="loginPacinete.html" class="btn" onclick="irPara('paciente')">Sou Paciente</a>
+            <a href="/login-medico" class="btn" onclick="irPara('medico')">Sou Médico</a>
+            <a href="/login-cliente" class="btn" onclick="irPara('paciente')">Sou Paciente</a>
         </nav>
     </section>
     <script>
@@ -23,13 +23,15 @@
             localStorage.setItem("tipoUsuario", tipo);
 
             if (tipo === "medico") {
-                window.location.href = "login_medico.html";
+                window.location.href = "/login-medico";
             } else {
-                window.location.href = "login_paciente.html";
+                window.location.href = "/login-cliente";
             }
         }
     </script>
 </main>
-<script src="script.js"></script>
+
+<script src="/script.js"></script>
+
 </body>
 </html>

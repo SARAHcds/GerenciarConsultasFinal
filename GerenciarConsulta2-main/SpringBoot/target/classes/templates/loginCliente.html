@@ -1,22 +1,22 @@
 <!DOCTYPE html>
 <html lang="pt-br">
-<head><meta charset="UTF-8"><link rel="stylesheet" href="/static/style-login.css"><title>Login Paciente</title></head>
+<head><meta charset="UTF-8"><link rel="stylesheet" href="/style-login.css"><title>Login Cliente</title></head>
 <body>
 <div class="container">
-    <h2>Login Paciente</h2>
-    <form id="formLoginPaciente">
+    <h2>Login Cliente</h2>
+    <form id="formLoginCliente">
         <div class="input-group"><label>CPF</label><input type="text" name="cpf" oninput="formatarCPF(this)" maxlength="14" required></div>
         <div class="input-group"><label>Data de Nascimento</label><input type="date" name="data_nascimento" required></div>
         <button type="submit" class="btn btn-primary">Entrar</button>
     </form>
     <div class="cadastro-info">
         <p>Não tem cadastro?</p>
-        <a href="cadastro-cliente.html" class="btn-secundario">Cadastre-se</a>
+        <a href="/cadastro-cliente" class="btn-secundario">Cadastre-se</a>
     </div>
 </div>
 
 <script>
-    document.getElementById("formLoginPaciente").addEventListener("submit", async function(e){
+    document.getElementById("formLoginCliente").addEventListener("submit", async function(e){
 
         e.preventDefault();
 
@@ -24,6 +24,9 @@
             cpf: document.querySelector("input[name='cpf']").value,
             nascimento: document.querySelector("input[name='data_nascimento']").value
         };
+
+
+    console.log(dados);
 
         try{
 
@@ -35,15 +38,22 @@
                 body: JSON.stringify(dados)
             });
 
-            if(resposta.ok){
+            if (resposta.ok) {
 
-                alert("Login realizado com sucesso!");
+            const cliente = await resposta.json();
 
-                window.location.href="/agendamento-consulta";
+            localStorage.setItem("clienteId", cliente.id);
+            localStorage.setItem("cpf", cliente.cpf);
+            localStorage.setItem("nascimento", cliente.nascimento);
+            localStorage.setItem("tipoUsuario", "paciente");
 
-            }else{
+            alert("Login realizado com sucesso!");
 
-                alert("CPF ou data incorretos!");
+            window.location.href = "/agendamentoConsulta";
+
+            } else {
+
+            alert("CPF ou data incorretos!");
 
             }
 
@@ -53,9 +63,7 @@
             alert("Erro ao conectar com o servidor.");
 
         }
-
     });
 </script>
-<script src="script.js"></script>
 </body>
 </html>

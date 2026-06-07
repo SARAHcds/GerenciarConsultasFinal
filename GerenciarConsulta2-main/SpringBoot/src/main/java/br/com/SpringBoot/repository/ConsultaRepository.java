@@ -22,6 +22,4 @@ public interface ConsultaRepository extends JpaRepository<Consulta, Long> {
     List<Consulta> findByClienteId(Integer idCliente);
 
     List<Consulta> findByMedicoId(Integer idMedico);
-
-    List<Consulta> findByDataConsulta(LocalDate dataConsulta);
 }
